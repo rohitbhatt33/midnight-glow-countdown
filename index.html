@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Glow — New Year 2027 Countdown</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; margin: 0; overflow: hidden;
+    background: #061329;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  body {
+    display: grid; place-items: center; color: #fff8e8;
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(25,76,128,.45) 0%, rgba(8,28,57,.55) 42%, #061329 78%),
+      linear-gradient(135deg, #071a35, #020a18);
+  }
+  .scene {
+    width: min(94vw, 1100px);
+    text-align: center;
+    padding: clamp(22px, 4vw, 54px);
+    position: relative;
+  }
+  .eyebrow {
+    color: #f6d58a; text-transform: uppercase; letter-spacing: .34em;
+    font: 600 clamp(12px, 1.5vw, 18px)/1.4 Arial, sans-serif;
+    margin-bottom: clamp(12px, 2vw, 22px);
+    text-shadow: 0 0 18px rgba(246,213,138,.32);
+  }
+  h1 {
+    margin: 0 0 clamp(24px, 4vw, 42px);
+    font-size: clamp(30px, 6vw, 76px); font-weight: 500;
+    letter-spacing: .035em; color: #fff5dc;
+    text-shadow: 0 3px 28px rgba(235,190,105,.22);
+  }
+  .timer {
+    display: flex; justify-content: center; align-items: flex-start;
+    gap: clamp(8px, 2.4vw, 30px); flex-wrap: nowrap;
+  }
+  .unit { min-width: 0; flex: 1; max-width: 210px; }
+  .number {
+    display: block; font: 500 clamp(38px, 9vw, 112px)/1.05 Arial, sans-serif;
+    font-variant-numeric: tabular-nums; letter-spacing: -.055em;
+    color: #f9e2a7;
+    text-shadow: 0 0 18px rgba(246,204,119,.34), 0 0 46px rgba(73,153,221,.2);
+  }
+  .label {
+    display: block; margin-top: 12px; color: #9ec9ef;
+    font: 600 clamp(9px, 1.15vw, 14px)/1.2 Arial, sans-serif;
+    letter-spacing: .22em; text-transform: uppercase;
+  }
+  .separator {
+    color: rgba(255,231,178,.7); font: 400 clamp(30px, 6vw, 72px)/1 Arial, sans-serif;
+    padding-top: .02em; animation: pulse 1.5s ease-in-out infinite;
+  }
+  .footer {
+    margin-top: clamp(28px, 5vw, 54px); color: #c7d9ec;
+    font: 400 clamp(11px, 1.35vw, 16px)/1.5 Arial, sans-serif;
+    letter-spacing: .16em; text-transform: uppercase;
+  }
+  .spark {
+    position: absolute; width: 4px; height: 4px; border-radius: 50%;
+    background: #ffe8b0; box-shadow: 0 0 12px 3px rgba(255,220,145,.55);
+    animation: twinkle 2.8s ease-in-out infinite;
+  }
+  .s1 { top: 8%; left: 13%; } .s2 { top: 20%; right: 10%; animation-delay: .8s; }
+  .s3 { bottom: 17%; left: 8%; animation-delay: 1.4s; } .s4 { bottom: 9%; right: 16%; animation-delay: .4s; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.5); } }
+  .celebrate h1 { color: #ffe6a8; }
+  .celebrate .number { display: none; }
+  .celebrate .timer { display: block; }
+  .celebrate .timer::after {
+    content: "HAPPY NEW YEAR 2027!";
+    display: block; color: #ffe6a8;
+    font: 600 clamp(26px, 6vw, 72px)/1.2 Arial, sans-serif;
+    letter-spacing: .04em; text-shadow: 0 0 30px rgba(255,205,112,.45);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  .celebrate .label, .celebrate .separator { display: none; }
+  @keyframes glow { from { opacity: .82; transform: scale(.99); } to { opacity: 1; transform: scale(1.02); } }
+  @media (max-width: 480px) {
+    .timer { gap: 5px; }
+    .label { letter-spacing: .1em; }
+  }
+</style>
+</head>
+<body>
+<main class="scene" id="scene">
+  <span class="spark s1"></span><span class="spark s2"></span>
+  <span class="spark s3"></span><span class="spark s4"></span>
+  <div class="eyebrow">Midnight Glow presents</div>
+  <h1>Welcoming 2027</h1>
+  <section class="timer" aria-label="Countdown to New Year 2027">
+    <div class="unit"><span class="number" id="days">00</span><span class="label">Days</span></div>
+    <span class="separator">:</span>
+    <div class="unit"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+    <span class="separator">:</span>
+    <div class="unit"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
+    <span class="separator">:</span>
+    <div class="unit"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+  </section>
+  <div class="footer" id="footer">A new year. A fresh beginning. Endless possibilities.</div>
+</main>
+<script>
+  const target = new Date("2027-01-01T00:00:00+05:30").getTime();
+  const scene = document.getElementById("scene");
+  const pad = n => String(n).padStart(2, "0");
+  function update() {
+    const remaining = Math.max(0, target - Date.now());
+    if (remaining <= 0) {
+      scene.classList.add("celebrate");
+      document.getElementById("footer").textContent = "Wishing you joy, peace and beautiful new beginnings";
+      return;
+    }
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    document.getElementById("days").textContent = pad(days);
+    document.getElementById("hours").textContent = pad(hours);
+    document.getElementById("minutes").textContent = pad(minutes);
+    document.getElementById("seconds").textContent = pad(seconds);
+  }
+  update(); setInterval(update, 250);
+</script>
+</body>
+</html>
